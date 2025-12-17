@@ -13,6 +13,7 @@ const FormEditor = ({initialFormData, formId}) => {
     const componentRefs = useRef(new Map());
 
     const [formData, setFormData] = useState(initialFormData);
+    const access_token = localStorage.getItem("access_token")
 
     useEffect(() => {
         setFormData(initialFormData);
@@ -28,8 +29,11 @@ const FormEditor = ({initialFormData, formId}) => {
 
     const deleteQuestion = async (questionId) => {
         try {
-            const resp = await fetch(`${API_BASE_URL}/question/${questionId}/`, {
+            const resp = await fetch(`${API_BASE_URL}/question/${questionId}`, {
                 method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${access_token}`
+                }
             });
             if (resp.ok) {
                 setFormData(prevData => ({
@@ -49,10 +53,11 @@ const FormEditor = ({initialFormData, formId}) => {
 
     const saveQuestion = async (questionId, updatedData) => {
         try {
-            const resp = await fetch(`${API_BASE_URL}/question/${questionId}/`, {
+            const resp = await fetch(`${API_BASE_URL}/question/${questionId}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${access_token}`
                 },
                 body: JSON.stringify(updatedData),
             });
@@ -95,6 +100,7 @@ const FormEditor = ({initialFormData, formId}) => {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
+                'Authorization': `Bearer ${access_token}`
             },
             body: JSON.stringify(questionInfo),
         });
@@ -122,6 +128,7 @@ const FormEditor = ({initialFormData, formId}) => {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${access_token}`
                 },
                 body: JSON.stringify({ title: "New Section", description: "", form_id: formId, questions: [] }),
             });

@@ -159,18 +159,18 @@ const FormQuestionEdit = (props) => {
 
 
     return (
-        <div className="rounded mx-auto bg-white p-5 border border-gray-300 border-l-4 focus:border-l-[#4285f4] focus:outline-none" tabIndex="0">
+        <div className="rounded-xl mx-auto bg-white p-6 border border-gray-200 shadow-sm hover:shadow-md border-l-8 border-l-transparent focus-within:border-l-brand-600 focus:outline-none transition-all duration-200" tabIndex="0">
             <div className="flex flex-col items-between mb-2">
                 <div className="flex flex-row justify-between items-start mb-2">
                     <div className={"flex-1"} onMouseEnter={() => setImageHover(true)} onMouseLeave={() => setImageHover(false)}>
                         {image &&
                             <div className="relative">
-                                <img src={image} alt="question" className="mb-2 cursor-pointer" onClick={() => imageInputRef.current?.click()}/>
+                                <img src={image} alt="question" className="mb-2 cursor-pointer" onClick={() => imageInputRef.current?.click()} />
                                 {image &&
                                     <div className="absolute top-2 left-2">
                                         <DropdownMenu>
                                             <DropdownMenuTrigger>
-                                                <BsThreeDotsVertical className="text-gray-500" size={20}/>
+                                                <BsThreeDotsVertical className="text-gray-500" size={20} />
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent className="bg-white">
                                                 <DropdownMenuItem className="m-2">
@@ -203,15 +203,15 @@ const FormQuestionEdit = (props) => {
                         }
                         <input placeholder={question}
                             value={question}
-                               onChange={(e)=> setQuestion(e.target.value)}
-                            className="w-full text-lg font-medium mb-2 p-1 border-b border-transparent hover:border-gray-300 focus:outline-none focus:border-blue-500"
+                            onChange={(e) => setQuestion(e.target.value)}
+                            className="w-full text-lg font-medium mb-3 p-3 bg-gray-50 border-b-2 border-transparent focus:border-brand-600 focus:bg-white hover:bg-gray-100 transition-colors outline-none rounded-t"
                         />
                     </div>
                     {showDescription && <div className="flex-1">
                         <input
                             value={description}
-                            onChange={(e)=> setDescription(e.target.value)}
-                            className="w-full text-sm mb-2 p-1 border-b border-transparent hover:border-gray-300 focus:outline-none focus:border-blue-500"
+                            onChange={(e) => setDescription(e.target.value)}
+                            className="w-full text-sm mb-2 p-2 text-gray-600 border-b border-gray-200 focus:border-brand-600 outline-none transition-colors"
                         />
                     </div>}
                     {editQuestion && <div className="flex items-center gap-2">
@@ -222,9 +222,9 @@ const FormQuestionEdit = (props) => {
                             className="hidden"
                             accept="image/*"
                         />
-                        <IconHover icon={<MdOutlineImage size={20} className="text-gray-500"/>} text="Add Inline Image" onClick={() => imageInputRef.current?.click()}/>
+                        <IconHover icon={<MdOutlineImage size={20} className="text-gray-500" />} text="Add Inline Image" onClick={() => imageInputRef.current?.click()} />
                         <QuestionTypeDropdown selectedQuestionType={selectedQuestionType}
-                                              setSelectedQuestionType={setSelectedQuestionType}/>
+                            setSelectedQuestionType={setSelectedQuestionType}/>
                     </div>}
                 </div>
             </div>
@@ -249,27 +249,27 @@ const FormQuestionEdit = (props) => {
                         <div>
                             <button onClick={saveUpdatedQuestion}
 
-                                className="bg-blue-500 text-white px-4 py-1 rounded"
+                                className="bg-brand-600 text-white px-6 py-2 rounded-md font-medium text-sm hover:bg-brand-700 shadow-sm transition-colors"
                             >
                                 Save
                             </button>
                         </div>
                         <div>
-                            <IconHover icon={<MdContentCopy className="text-gray-500" size={20}/>} text="Duplicate Question"/>
+                            <IconHover icon={<MdContentCopy className="text-gray-500" size={20} />} text="Duplicate Question" />
                         </div>
                         <div onClick={() => deleteQuestion(questionData.id)}>
-                            <IconHover icon={<FaRegTrashAlt className="text-gray-500" size={20}/>} text="Delete Question"/>
+                            <IconHover icon={<FaRegTrashAlt className="text-gray-500" size={20} />} text="Delete Question" />
                         </div>
-                        <div  className="text-gray-500 flex items-start gap-2">
+                        <div className="text-gray-500 flex items-start gap-2">
                             <label htmlFor="required">Required</label>
 
-                            <Switch className="data-[state=checked]:bg-purple-600
-                            data-[state=unchecked]:bg-gray-500
+                            <Switch className="data-[state=checked]:bg-brand-600
+                            data-[state=unchecked]:bg-gray-300
                             [&>span]:data-[state=checked]:bg-white
-                            [&>span]:data-[state=unchecked]:bg-gray-50"
-                                    id="required"
-                                    checked={questionIsRequired}
-                                    onCheckedChange={setQuestionIsRequired}
+                            [&>span]:data-[state=unchecked]:bg-white shadow-sm"
+                                id="required"
+                                checked={questionIsRequired}
+                                onCheckedChange={setQuestionIsRequired}
                             />
 
                         </div>
@@ -277,12 +277,12 @@ const FormQuestionEdit = (props) => {
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                     <button className="ml-2 px-2  rounded-full hover:bg-gray-100 cursor-pointer">
-                                        <BsThreeDotsVertical className="text-gray-500" size={20}/>
+                                        <BsThreeDotsVertical className="text-gray-500" size={20} />
                                     </button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent className="bg-white">
                                     <DropdownMenuLabel>Show</DropdownMenuLabel>
-                                    <DropdownMenuSeparator/>
+                                    <DropdownMenuSeparator />
                                     <DropdownMenuGroup>
                                         {menuOptions.map((item) => (
                                             <DropdownMenuCheckboxItem

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { API_BASE_URL } from '../constants/constants';
+import {API_BASE_URL, siteKey} from '../constants/constants';
+import ReCAPTCHA from "react-google-recaptcha";
 
 const RegistrationPage = () => {
     const [username, setUsername] = useState('');
@@ -10,10 +11,21 @@ const RegistrationPage = () => {
     const [picUrl, setPicUrl] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
+    const [captchaToken, setCaptchaToken] = useState(null);
     const navigate = useNavigate();
+    const recaptchaRef = useRef(null);
+
+    const handleCaptchaChange = (token) => {
+        setCaptchaToken(token);
+    };
 
     const handleSignUp = async (e) => {
         e.preventDefault();
+        if (!captchaToken) {
+            setError("Please complete the CAPTCHA.");
+            return;
+        }
+
         setLoading(true);
         setError(null);
 
@@ -23,11 +35,14 @@ const RegistrationPage = () => {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ username,
+                body: JSON.stringify({
+                    username,
                     fullname: fullName,
                     email_address: email,
                     password,
-                    pic_url: picUrl }),
+                    pic_url: picUrl,
+                    recaptcha_token:captchaToken
+                }),
             });
 
             if (!response.ok) {
@@ -40,96 +55,125 @@ const RegistrationPage = () => {
             setError(error.message);
         } finally {
             setLoading(false);
+            recaptchaRef.current.reset();
+            setCaptchaToken(null);
         }
     };
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
-            <div className="max-w-md w-full p-8 bg-white rounded-lg shadow-md">
-                <h1 className="text-3xl font-bold text-center text-gray-800 mb-4">Create an Account</h1>
-                {error && <p className="text-red-500 text-center mb-4">{error}</p>}
-                <form onSubmit={handleSignUp} className="text-start">
-                    <div className="mb-4">
-                        <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="username">
+        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 font-sans p-4">
+            <div className="max-w-md w-full p-8 bg-white rounded-2xl shadow-xl border border-gray-100 animate-slide-up">
+                <div className="text-center mb-6">
+                    <Link to="/" className="inline-block mb-2">
+                        <img src="/images/forms_logo.png" alt="Logo" className="w-10 h-10 mx-auto" />
+                    </Link>
+                    <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Create your account</h1>
+                    <p className="text-gray-500 text-sm mt-1">Start building beautiful forms today.</p>
+                </div>
+
+                {error && (
+                    <div className="mb-4 p-3 bg-red-50 text-red-600 text-sm rounded-lg border border-red-100 text-center">
+                        {error}
+                    </div>
+                )}
+
+                <form onSubmit={handleSignUp} className="space-y-4">
+                    <div>
+                        <label className="block text-gray-700 text-xs font-bold mb-1 uppercase tracking-wide" htmlFor="username">
                             Username
                         </label>
                         <input
-                            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all text-gray-700 bg-gray-50 focus:bg-white"
                             id="username"
                             type="text"
-                            placeholder="Username"
+                            placeholder="johndoe"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
+                            required
                         />
                     </div>
-                    <div className="mb-4">
-                        <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="fullName">
+                    <div>
+                        <label className="block text-gray-700 text-xs font-bold mb-1 uppercase tracking-wide" htmlFor="fullName">
                             Full Name
                         </label>
                         <input
-                            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all text-gray-700 bg-gray-50 focus:bg-white"
                             id="fullName"
                             type="text"
-                            placeholder="Full Name"
+                            placeholder="John Doe"
                             value={fullName}
                             onChange={(e) => setFullName(e.target.value)}
+                            required
                         />
                     </div>
-                    <div className="mb-4">
-                        <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="email">
+                    <div>
+                        <label className="block text-gray-700 text-xs font-bold mb-1 uppercase tracking-wide" htmlFor="email">
                             Email
                         </label>
                         <input
-                            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all text-gray-700 bg-gray-50 focus:bg-white"
                             id="email"
                             type="email"
-                            placeholder="Email"
+                            placeholder="john@example.com"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
+                            required
                         />
                     </div>
-                    <div className="mb-6">
-                        <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="password">
+                    <div>
+                        <label className="block text-gray-700 text-xs font-bold mb-1 uppercase tracking-wide" htmlFor="password">
                             Password
                         </label>
                         <input
-                            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline"
+                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all text-gray-700 bg-gray-50 focus:bg-white"
                             id="password"
                             type="password"
-                            placeholder="Password"
+                            placeholder="••••••••"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
+                            required
                         />
                     </div>
-                    <div className="mb-6">
-                        <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="picUrl">
-                            Profile Picture URL
+                    <div>
+                        <label className="block text-gray-700 text-xs font-bold mb-1 uppercase tracking-wide" htmlFor="picUrl">
+                            Profile Picture URL (Optional)
                         </label>
                         <input
-                            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline"
+                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all text-gray-700 bg-gray-50 focus:bg-white"
                             id="picUrl"
                             type="text"
-                            placeholder="Profile Picture URL"
+                            placeholder="https://example.com/me.jpg"
                             value={picUrl}
                             onChange={(e) => setPicUrl(e.target.value)}
                         />
                     </div>
-                    <div className="flex items-center justify-between">
-                        <button
-                            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-                            type="submit"
-                            disabled={loading}
-                        >
-                            {loading ? 'Signing Up...' : 'Sign Up'}
-                        </button>
-                        <Link
-                            to="/login"
-                            className="inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800"
-                        >
-                            Already have an account?
-                        </Link>
+
+                    <div className="flex justify-center py-2">
+                        <ReCAPTCHA
+                            ref={recaptchaRef}
+                            sitekey={siteKey}
+                            onChange={handleCaptchaChange}
+                        />
                     </div>
+
+                    <button
+                        className={`w-full py-3 px-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-lg shadow-lg hover:shadow-brand-500/30 transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
+                        type="submit"
+                        disabled={loading}
+                    >
+                        {loading ? 'Creating Account...' : 'Sign Up'}
+                    </button>
                 </form>
+
+                <p className="mt-6 text-center text-sm text-gray-600">
+                    Already have an account?{' '}
+                    <Link
+                        to="/login"
+                        className="font-semibold text-brand-600 hover:text-brand-800 transition-colors"
+                    >
+                        Sign in
+                    </Link>
+                </p>
             </div>
         </div>
     );

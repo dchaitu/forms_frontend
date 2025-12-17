@@ -44,7 +44,7 @@ const FormSection = (props) => {
             const isUpdate = !!sectionId;
             console.log("Current section id is ", sectionId)
             console.log("isUpdate ", isUpdate)
-            const url = isUpdate ? `${API_BASE_URL}/section/` : `${API_BASE_URL}/section/create/`;
+            const url = isUpdate ? `${API_BASE_URL}/section` : `${API_BASE_URL}/section/create`;
             const method = isUpdate ? 'PUT' : 'POST';
             const updateBody = {
                 title: sectionName,
@@ -57,11 +57,13 @@ const FormSection = (props) => {
                 form_id: parseInt(formId),
             }
             const responseBody = isUpdate? updateBody : createBody;
+            const access_token = localStorage.getItem("access_token");
             const resp = await fetch(url,
                 {
                     method: method,
                     headers: {
                         'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${access_token}`
                     },
                     body: JSON.stringify(responseBody),
                 })
@@ -84,7 +86,7 @@ const FormSection = (props) => {
         }
     }
     const deleteSection = (sectionOption) => {
-        if(sectionOption === "Delete Section") {
+        if (sectionOption === "Delete Section") {
             setShowDelete(true);
         }
     };
@@ -99,71 +101,81 @@ const FormSection = (props) => {
 
     return (
 
-        <div ref={ref} className="border-gray-700 mx-auto" >
-        <div className="flex flex-row p-5 bg-white rounded my-2 focus:outline-none border-t-8 border-t-[rgb(103,58,183)] border-l-4 focus:border-l-[#4285f4] border-r-0 border-b-0" tabIndex="0">
-            <div className="flex flex-col">
-                <input placeholder="Untitled Form" value={sectionName} onChange={(e) => setSectionName(e.target.value)} className="rounded py-1 text-3xl"/>
-                <input placeholder={placeholderSectionDescription} value={sectionDescription} onChange={(e) => setSectionDescription(e.target.value)}/>
-            </div>
-            {isSelected &&(
-                <div className="flex items-start ml-auto">
-                    <button onClick={saveFormSection}
-                            className="bg-blue-500 text-white px-4 py-1 rounded"
-                    >
-                        Save
-                    </button>
-                    <IconHover icon={<BiCollapseVertical
-                        size={20} className="text-gray-500"/>} text="Collapse section"/>
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                    <button className="ml-2 px-2  rounded-full hover:bg-gray-100 cursor-pointer">
-                    <IconHover icon={<BsThreeDotsVertical size={20} className="text-gray-500"/>} text="More"/>
-                    </button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent className="bg-white">
-                            <DropdownMenuGroup>
-                                {
-                                    sectionOptions.map((option, index) => (
-                                        <DropdownMenuItem key={index} className="p-3" onClick={() => {
-                                            moveSection(option)
-                                            deleteSection(option)
-                                        }}>
-                                            {option}
-                                        </DropdownMenuItem>
-                                    ))
-                                }
-                            </DropdownMenuGroup>
+        <div ref={ref} className="mx-auto" >
+            <div className="flex flex-col p-6 bg-white rounded-xl my-4 shadow-sm border border-gray-200 border-t-8 border-t-brand-600 focus:outline-none transition-shadow hover:shadow-md" tabIndex="0">
+                <div className="flex flex-col gap-2 mb-4">
+                    <input
+                        placeholder="Untitled Section"
+                        value={sectionName}
+                        onChange={(e) => setSectionName(e.target.value)}
+                        className="w-full text-2xl font-semibold p-2 border-b-2 border-transparent focus:border-brand-600 focus:bg-gray-50 outline-none transition-colors rounded-t"
+                    />
+                    <input
+                        placeholder={placeholderSectionDescription}
+                        value={sectionDescription}
+                        onChange={(e) => setSectionDescription(e.target.value)}
+                        className="w-full text-sm text-gray-600 p-2 border-b border-transparent focus:border-gray-200 outline-none transition-colors"
+                    />
+                </div>
+                {isSelected && (
+                    <div className="flex items-center justify-end w-full border-t border-gray-100 pt-3 gap-2">
+                        <button onClick={saveFormSection}
+                            className="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2 rounded-md font-medium text-sm transition-colors shadow-sm"
+                        >
+                            Save
+                        </button>
+                        <IconHover icon={<BiCollapseVertical
+                            size={20} className="text-gray-500 hover:text-gray-700 transition-colors" />} text="Collapse section" />
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <button className="p-2 rounded-full hover:bg-gray-100 transition-colors cursor-pointer">
+                                    <IconHover icon={<BsThreeDotsVertical size={20} className="text-gray-500" />} text="More" />
+                                </button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent className="bg-white">
+                                <DropdownMenuGroup>
+                                    {
+                                        sectionOptions.map((option, index) => (
+                                            <DropdownMenuItem key={index} className="p-3 cursor-pointer" onClick={() => {
+                                                moveSection(option)
+                                                deleteSection(option)
+                                            }}>
+                                                {option}
+                                            </DropdownMenuItem>
+                                        ))
+                                    }
+                                </DropdownMenuGroup>
 
-                        </DropdownMenuContent>
-                    </DropdownMenu>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
                     </div>
-            )}
-            {
-                showMove && (
-                    <MoveSection
-                        sections={formData.sections}
-                        onClose={() => setShowMove(false)}
-                        onSave={handleSaveReorder}
-                    />
-                )
-            }
-            {showDelete && (
-                <ConfirmDelete
-                    title="Delete questions and section?"
-                    message="Deleting a section also deletes the questions and responses it contains.
+                )}
+                {
+                    showMove && (
+                        <MoveSection
+                            sections={formData.sections}
+                            onClose={() => setShowMove(false)}
+                            onSave={handleSaveReorder}
+                        />
+                    )
+                }
+                {showDelete && (
+                    <ConfirmDelete
+                        title="Delete questions and section?"
+                        message="Deleting a section also deletes the questions and responses it contains.
                     To preserve the questions, choose Merge section up from the section options."
-                    onConfirm={confirmDeleteSection}
-                    onCancel={() => setShowDelete(false)}
-                />
-            )}
-        </div>
-            {isSelected && formData?.sections?.length > 1 && (
-                    <SectionNavigation
-                        sections={formData.sections}
-                        currentSectionId={sectionId}
-                        onNavigate={handleNavigation}
+                        onConfirm={confirmDeleteSection}
+                        onCancel={() => setShowDelete(false)}
                     />
-                )
+                )}
+            </div>
+            {isSelected && formData?.sections?.length > 1 && (
+                <SectionNavigation
+                    sections={formData.sections}
+                    currentSectionId={sectionId}
+                    onNavigate={handleNavigation}
+                />
+            )
             }
         </div>
 

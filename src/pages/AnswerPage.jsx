@@ -9,6 +9,7 @@ const AnswerPage = () => {
     const [responses, setResponses] = useState({});
     const [submissionStatus, setSubmissionStatus] = useState(null);
     const [currentPage, setCurrentPage] = useState(0);
+    const access_token = localStorage.getItem("access_token");
 
     useEffect(() => {
         const fetchForm = async () => {
@@ -41,7 +42,10 @@ const AnswerPage = () => {
             const resp = await fetch(`${API_BASE_URL}/form/submit/${unique_id}`,
                 {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${access_token}`
+                    },
                     body: JSON.stringify(responses),
                 });
             if (resp.ok) {
