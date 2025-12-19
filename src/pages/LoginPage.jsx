@@ -82,7 +82,7 @@ const LoginPage = () => {
 
                 <form onSubmit={handleLogin} className="space-y-6">
                     <div>
-                        <label className="block text-gray-700 text-sm font-semibold mb-2" htmlFor="username">
+                        <label className="block text-gray-700 text-sm font-semibold mb-2 text-left" htmlFor="username">
                             Username
                         </label>
                         <input

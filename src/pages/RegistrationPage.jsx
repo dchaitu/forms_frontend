@@ -78,54 +78,54 @@ const RegistrationPage = () => {
                 )}
 
                 <form onSubmit={handleSignUp} className="space-y-4">
-                    <div>
-                        <label className="block text-gray-700 text-xs font-bold mb-1 uppercase tracking-wide" htmlFor="username">
+                    <div className="space-y-1">
+                        <label className="block text-gray-700 text-sm font-medium text-left" htmlFor="username">
                             Username
                         </label>
                         <input
-                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all text-gray-700 bg-gray-50 focus:bg-white"
+                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-gray-700 bg-white focus:bg-white text-sm"
                             id="username"
                             type="text"
-                            placeholder="johndoe"
+                            placeholder="admin"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                             required
                         />
                     </div>
-                    <div>
-                        <label className="block text-gray-700 text-xs font-bold mb-1 uppercase tracking-wide" htmlFor="fullName">
+                    <div className="space-y-1">
+                        <label className="block text-gray-700 text-sm font-medium text-left" htmlFor="fullName">
                             Full Name
                         </label>
                         <input
-                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all text-gray-700 bg-gray-50 focus:bg-white"
+                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-gray-700 bg-white focus:bg-white text-sm"
                             id="fullName"
                             type="text"
-                            placeholder="John Doe"
+                            placeholder="Administrator"
                             value={fullName}
                             onChange={(e) => setFullName(e.target.value)}
                             required
                         />
                     </div>
-                    <div>
-                        <label className="block text-gray-700 text-xs font-bold mb-1 uppercase tracking-wide" htmlFor="email">
+                    <div className="space-y-1">
+                        <label className="block text-gray-700 text-sm font-medium text-left" htmlFor="email">
                             Email
                         </label>
                         <input
-                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all text-gray-700 bg-gray-50 focus:bg-white"
+                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-gray-700 bg-white focus:bg-white text-sm"
                             id="email"
                             type="email"
-                            placeholder="john@example.com"
+                            placeholder="admin@admin.com"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             required
                         />
                     </div>
-                    <div>
-                        <label className="block text-gray-700 text-xs font-bold mb-1 uppercase tracking-wide" htmlFor="password">
+                    <div className="space-y-1">
+                        <label className="block text-gray-700 text-sm font-medium text-left" htmlFor="password">
                             Password
                         </label>
                         <input
-                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all text-gray-700 bg-gray-50 focus:bg-white"
+                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-gray-700 bg-white focus:bg-white text-sm"
                             id="password"
                             type="password"
                             placeholder="••••••••"
@@ -134,12 +134,12 @@ const RegistrationPage = () => {
                             required
                         />
                     </div>
-                    <div>
-                        <label className="block text-gray-700 text-xs font-bold mb-1 uppercase tracking-wide" htmlFor="picUrl">
-                            Profile Picture URL (Optional)
+                    <div className="space-y-1">
+                        <label className="block text-gray-700 text-sm font-medium text-left" htmlFor="picUrl">
+                            Profile Picture URL <span className="text-gray-400">(Optional)</span>
                         </label>
                         <input
-                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all text-gray-700 bg-gray-50 focus:bg-white"
+                            className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition-all text-gray-700 bg-white focus:bg-white text-sm"
                             id="picUrl"
                             type="text"
                             placeholder="https://example.com/me.jpg"

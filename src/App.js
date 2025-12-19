@@ -26,7 +26,7 @@ function App() {
                         <Route exact path="/login" element={<LoginPage/>}/>
                         <Route element={<ProtectedRoute />}>
                             <Route exact path="/:formId" element={<CreateFormPage/>}/>
-                            <Route path="/settings" element={<SettingsPage />} />
+                            <Route path="/settings/:formId" element={<SettingsPage />} />
                             <Route path="/responses/:formId" element={<ResponsesPage />} />
                             <Route path="/response/:unique_id" element={<AnswerPage />} />
                         </Route>

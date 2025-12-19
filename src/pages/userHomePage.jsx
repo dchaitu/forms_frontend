@@ -15,25 +15,32 @@ const UserHomePage = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                // Fetch forms and response counts in parallel
-                const [formsResp, countsResp] = await Promise.all([
-                    fetch(`${API_BASE_URL}/form/${userId}/all/`),
-                    fetch(`${API_BASE_URL}/response/count/`)
-                ]);
+                // Fetch forms first
+                const formsResponse = await fetch(`${API_BASE_URL}/form/${userId}/all/`);
+                if (!formsResponse.ok) throw new Error('Failed to fetch forms');
+                const formsData = await formsResponse.json();
+                
+                // Then fetch counts
+                const countsResponse = await fetch(`${API_BASE_URL}/response/count/`);
+                if (!countsResponse.ok) throw new Error('Failed to fetch response counts');
+                const countsData = await countsResponse.json();
 
-                const formsData = await formsResp.json();
-                const countsData = await countsResp.json();
+                // Process counts into a map
+                const countsMap = {};
+                if (Array.isArray(countsData)) {
+                    countsData.forEach(item => {
+                        if (item?.form_id !== undefined) {
+                            countsMap[item.form_id] = item.count || 0;
+                        }
+                    });
+                }
 
-                // Convert count list into a dictionary {formId: count}
-                const countsMap = countsData.reduce((acc, item) => {
-                    acc[item.form_id] = item.count;
-                    return acc;
-                }, {});
-
-                setForms(formsData);
+                setForms(Array.isArray(formsData) ? formsData : []);
                 setFormCounts(countsMap);
             } catch (err) {
-                console.error("Error fetching forms or counts:", err);
+                console.error("Error:", err);
+                setForms([]);
+                setFormCounts({});
             } finally {
                 setLoading(false);
             }
@@ -78,7 +85,7 @@ const UserHomePage = () => {
             </div>
 
             <div className="max-w-7xl mx-auto px-8 py-10">
-                Hi {user.user_id}
+                <h2 className="text-2xl">Hi {user.username}</h2>
                 {forms.length === 0 ? (
                     <div className="flex flex-col items-center justify-center p-20 bg-white rounded-2xl border-2 border-dashed border-gray-200 text-center animate-fade-in">
                         <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4 text-3xl">📝</div>

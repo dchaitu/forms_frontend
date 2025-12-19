@@ -1,6 +1,6 @@
 import HeaderIcons from "@/constants/headerIcons";
 import FormActionsDropdown from "@/constants/formActionsDropdown";
-import { NavLink, useNavigate, Link } from 'react-router-dom';
+import { NavLink, useNavigate, Link, useParams } from 'react-router-dom';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import PublishDialog from "@/constants/publishDialog";
@@ -9,6 +9,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { API_BASE_URL } from "@/constants/constants";
 
 const Header = (props) => {
+    console.log("header props ", props);
     const { formId, responseLink } = props;
     const { user } = useUser();
 
@@ -89,7 +90,7 @@ const Header = (props) => {
                                         : 'bg-brand-600 text-white hover:bg-brand-700 shadow-md hover:shadow-brand-500/30'}
                                     rounded-md font-semibold
                                     px-6 py-2 text-xs transition-all duration-200 transform hover:-translate-y-0.5`}>
-                                    {responseLink ? 'Share' : 'Publish'}
+                                    {responseLink ? 'Published' : 'Publish'}
                                 </button>
                             </DialogTrigger>
                             <PublishDialog formId={formId} responseLink={responseLink} />
@@ -121,7 +122,7 @@ const Header = (props) => {
                     <NavLink to={formId ? `/responses/${formId}` : '/'} className={getNavLinkClass}>
                         Responses
                     </NavLink>
-                    <NavLink to="/settings" className={getNavLinkClass}>
+                    <NavLink to={formId ? `/settings/${formId}` : '/settings'} className={getNavLinkClass}>
                         Settings
                     </NavLink>
                 </div>
